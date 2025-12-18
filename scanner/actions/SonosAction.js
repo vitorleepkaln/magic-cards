@@ -37,6 +37,10 @@ class SonosAction extends Action {
   }
 
   async clearQueue() {
+    if (this.card.artist === 'PAUSE') {
+      return
+    }
+
     return this.roomRequest('clearqueue')
   }
 
